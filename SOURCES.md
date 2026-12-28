@@ -4,8 +4,8 @@
 | Aerial photos 1:12,000 (Interflug) | raw/aerial1990 | catalogue: 1 May 1990 | DL-DE Zero 2.0 |
 | Aerial photos 1:12,500 (BSF) | raw/aerial1994 | catalogue: Oct 1994 | DL-DE Zero 2.0 |
 | LoD2 buildings | raw/lod2 | feed updated 2026-03-26 | DL-DE Zero 2.0 |
-| DGM1 terrain | raw/dgm1 | 2025 (file name) | not yet checked |
-| ALKIS buildings, trees, monuments (WFS) | raw/wfs | current | not yet checked |
+| DGM1 terrain | raw/dgm1 | 2025 (file name) | DL-DE Zero 2.0 (checked 2026-12-28) |
+| ALKIS buildings, trees, monuments (WFS) | raw/wfs | current | DL-DE Zero 2.0 (checked 2026-12-28) |
 
 # Measured accuracy
 - Camera 14_90, buildings held out of the fit: median 0.64 m, 90% within 1.82 m, 90% under 2 m (n=31)

@@ -1,0 +1,22 @@
+// checks the "Sources and materials" overlay. Usage, from web/: node mattest.mjs <outdir>
+import p from 'puppeteer-core';import fs from 'fs';const out=process.argv[2];fs.mkdirSync(out,{recursive:true});
+const b=await p.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--use-angle=metal','--ignore-gpu-blocklist'],defaultViewport:{width:1280,height:760}});
+const g=await b.newPage(),err=[],req=[];g.on('console',m=>['error','warn'].includes(m.type())&&err.push(m.text().slice(0,300)));g.on('pageerror',e=>err.push('PAGE '+e.message));g.on('response',r=>{const u=r.url();if(r.status()>=400)err.push(r.status()+u);if(/materials|\/mat\//.test(u))req.push(u)});
+const W=n=>new Promise(r=>setTimeout(r,n)),shot=n=>g.screenshot({path:`${out}/${n}.jpg`,type:'jpeg',quality:85}),ok=(n,v,x='')=>console.log(v?'ok  ':'FAIL',n,x);
+const st=()=>g.evaluate(()=>({on:!!document.querySelector('#mat.on'),lock:!!document.pointerLockElement,f:document.activeElement.id||document.activeElement.tagName})),pos=()=>g.evaluate(()=>app.C.position.toArray()),mv=(a,c)=>Math.hypot(a[0]-c[0],a[2]-c[2]);
+try{await g.goto('http://127.0.0.1:5199/',{waitUntil:'domcontentloaded',timeout:60000});await g.waitForFunction('window.app?.ready',{timeout:90000});
+ok('nothing loaded at page start',!req.length,req.join());await W(1500);await shot('start');
+await g.mouse.click(640,300);await W(700);const l=(await st()).lock;await g.keyboard.down('KeyW');await W(400);
+await g.evaluate(()=>document.getElementById('mats').click());await g.waitForSelector('#mat .pane',{timeout:20000});await W(600);let s=await st();ok('opens, releases the mouse',s.on&&!s.lock&&l,JSON.stringify({l,...s}));
+const a=await pos();await W(700);ok('held walking key stopped',mv(a,await pos())<.01);await g.keyboard.up('KeyW');await g.keyboard.down('KeyS');await W(500);await g.keyboard.up('KeyS');ok('keys do not reach the scene',mv(a,await pos())<.01);await shot('sources');
+const J=await g.evaluate(()=>fetch('/materials.json').then(r=>r.json()));
+for(const j of[0,1]){await g.click('#matt'+j);const n=J.tabs[j].groups.reduce((q,x)=>q+x.items.length,0),want=J.tabs[j].groups.reduce((q,x)=>q+x.items.filter(i=>i.t).length,0);
+ const r=await g.evaluate(async j=>{const P=document.getElementById('matp'+j);const li=P.querySelectorAll('li').length;P.querySelectorAll('details').forEach(d=>d.open=true);const im=[...P.querySelectorAll('img')];im.forEach(i=>i.loading='eager');let bad=[];for(const i of im)await i.decode().then(()=>i.naturalWidth>20||bad.push(i.src),()=>bad.push(i.src));const A=[...P.querySelectorAll('a')];return{li,im:im.length,bad,vis:!P.hidden,links:A.length,badl:A.filter(a=>a.target!=='_blank'||a.rel!=='noopener'||!/^https?:/.test(a.href)).length,over:P.scrollWidth-P.clientWidth}},j);
+ ok('tab '+J.tabs[j].k,r.li===n&&r.im===want&&!r.bad.length&&r.vis&&!r.badl&&r.over<=0,JSON.stringify({n,want,...r}));await W(300);await shot('tab'+j);
+ for(const k of[1,2,3]){await g.evaluate((j,k)=>{const P=document.getElementById('matp'+j);P.scrollTop=P.scrollHeight*k/4},j,k);await W(200);await shot(`tab${j}_${k}`)}}
+await g.keyboard.press('Escape');await W(200);s=await st();ok('Esc closes',!s.on,JSON.stringify(s));
+await g.click('#mats');await W(300);ok('opens again',(await st()).on);await g.focus('#matt1');await g.keyboard.press('ArrowLeft');ok('arrow switches tab',await g.evaluate(()=>!document.getElementById('matp0').hidden));await g.click('#matx');await W(200);ok('close button',!(await st()).on);
+await g.evaluate(()=>app.PL[1][1]());await W(300);const c=await pos();await g.keyboard.down('KeyW');await W(1200);await g.keyboard.up('KeyW');await W(200);const d=await pos();ok('walking works after closing',mv(c,d)>.3,mv(c,d).toFixed(2));await W(500);ok('and stops',mv(d,await pos())<.01);
+await g.setViewport({width:360,height:740});await W(700);await shot('n_start');await g.click('#mats');await W(400);for(const j of[0,1]){await g.click('#matt'+j);await W(200);const o=await g.evaluate(j=>{const P=document.getElementById('matp'+j);P.scrollTop=0;return[P.scrollWidth-P.clientWidth,document.documentElement.scrollWidth-innerWidth]},j);ok('narrow, no sideways scroll',o.every(v=>v<=0),o.join());await shot('n_tab'+j);await g.evaluate(j=>{document.getElementById('matp'+j).scrollTop=900+3500*!j},j);await W(300);await shot('n_tab'+j+'b')}
+}catch(e){console.log('STOPPED',e.message)}
+console.log('ERR',[...new Set(err)]);b.process().kill();process.exit();

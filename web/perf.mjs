@@ -1,0 +1,7 @@
+// frame time at a typical laptop window (1728x1000, device scale 2), with each effect removed in turn
+import p from 'puppeteer-core';const b=await p.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--disable-frame-rate-limit','--disable-gpu-vsync'],defaultViewport:{width:1728,height:1000,deviceScaleFactor:2}});const g=await b.newPage();await g.goto('http://127.0.0.1:5199/');await g.waitForFunction('window.app?.ready',{timeout:40000});
+const m=async n=>{await new Promise(r=>setTimeout(r,500));const f=await g.evaluate(()=>new Promise(r=>{let n=0,t=performance.now();const k=()=>{n++;const d=performance.now()-t;d>1500?r(n/d*1000):requestAnimationFrame(k)};requestAnimationFrame(k)}));console.log(n,f.toFixed(0),'fps')};
+for(const i of[0,3,5,7,9]){await g.evaluate(i=>{app.mode(i===9);app.PL[i][1]()},i);await m('place '+i)}
+await g.evaluate(()=>{app.mode(false);app.PL[3][1]()});await m('base');
+for(const[n,a,z]of[['no AO','app.S.userData.plain=1','app.S.userData.plain=0'],['no shadow','app.sun.castShadow=false','app.sun.castShadow=true'],['no plants',"app.S.traverse(o=>{if(o.name==='ground plants')o.visible=false})","app.S.traverse(o=>{if(o.name==='ground plants')o.visible=true})"],['no trees',"app.S.traverse(o=>{if(/^tree/.test(o.name))o.visible=false})","app.S.traverse(o=>{if(/^tree/.test(o.name))o.visible=true})"]]){await g.evaluate(a);await m(n);await g.evaluate(z)}
+await b.close();

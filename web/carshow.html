@@ -1,0 +1,6 @@
+<body style="margin:0;background:#888"><script type="module">
+import * as THREE from 'three';import {cars} from '/src/cars.js';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+const R=new THREE.WebGLRenderer({antialias:true});R.setSize(1500,1000);R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.4;document.body.append(R.domElement);const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1.5,.1,100);S.background=new THREE.Color(0x9aa5b0);S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment()).texture;const s=new THREE.DirectionalLight(0xfff0dd,3);s.position.set(4,8,6);S.add(s);
+const f=new THREE.Mesh(new THREE.PlaneGeometry(80,80).rotateX(-1.5708),new THREE.MeshStandardMaterial({color:0x777777}));S.add(f);
+const k=['trabant','trabant2','vaz2106','vaz2104','multicar','zastava','golf','kadett','wreck','izh','bin','bike','bike2','rowboat','shed'];await cars(S,k.map((k,i)=>({k,x:(i%5)*5.2-10.4,y:-(Math.floor(i/5))*5.2+4,z:0,a:-.7,c:[0xa9b48f,0x8fb0bd,0xc9bd92,0x8fa3a0,0x41607a,0xb06a3a,0x7d2320,0xd6d3c8][i%8]})));
+C.position.set(0,11,20);C.lookAt(0,0,1);R.setAnimationLoop(()=>R.render(S,C));window.done=1</script>

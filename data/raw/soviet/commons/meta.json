@@ -1,0 +1,65 @@
+[
+ {
+  "file": "stralauer_bruecke_1951_view_to_stralau_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-11524-0001, Berlin, Stralauer Brücke.jpg",
+  "date": "27 July 1951",
+  "author": "Bundesarchiv / Schmidtke",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-11524-0001,_Berlin,_Stralauer_Br%C3%BCcke.jpg",
+  "shows": "Carpet factory (t31, inferred), ruined glassworks, chimneys, tenement skyline"
+ },
+ {
+  "file": "stralauer_bruecke_1951_from_stralau_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-11524-0002, Berlin, Stralauer Brücke, Passagierschiff.jpg",
+  "date": "27 July 1951",
+  "author": "Bundesarchiv / Schmidtke",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-11524-0002,_Berlin,_Stralauer_Br%C3%BCcke,_Passagierschiff.jpg",
+  "shows": "Former road bridge seen from Stralau towards Treptow; no Stralau facade"
+ },
+ {
+  "file": "treptow_harbour_1956_stralau_bank_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-36001-0007, Berlin, Treptower Hafen, Ausflugsschiffe, Winter.jpg",
+  "date": "31 January 1956",
+  "author": "Bundesarchiv / Krueger",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-36001-0007,_Berlin,_Treptower_Hafen,_Ausflugsschiffe,_Winter.jpg",
+  "shows": "Alt-Stralau 46 blocks (s610/s690, inferred), long hall and chimney, church tower"
+ },
+ {
+  "file": "treptow_harbour_1963_church_chimney_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-B0322-0010-002, Berlin-Treptow, Schiffe der \"Weißen Flotte\".jpg",
+  "date": "22 March 1963",
+  "author": "Bundesarchiv / Eva Brueggmann",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B0322-0010-002,_Berlin-Treptow,_Schiffe_der_%22Wei%C3%9Fen_Flotte%22.jpg",
+  "shows": "Church tower and tall chimney on the skyline"
+ },
+ {
+  "file": "treptow_harbour_1975_alt_stralau_46_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-P0323-0002, Berlin, mit der Weißen Flotte in den Frühling.jpg",
+  "date": "23 March 1975",
+  "author": "Bundesarchiv / Kutscher (verehe. Kubiziel), Sig",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-P0323-0002,_Berlin,_mit_der_Wei%C3%9Fen_Flotte_in_den_Fr%C3%BChling.jpg",
+  "shows": "Alt-Stralau 46 blocks (s610/s690, inferred), pale tenement at left, low shed roofs, large hall and chimney at right"
+ },
+ {
+  "file": "treptow_harbour_1980_church_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-W0928-0011, Berlin-Treptow, Schiffe der Weißen Flotte.jpg",
+  "date": "28 September 1980",
+  "author": "Bundesarchiv / Rainer Weisflog",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-W0928-0011,_Berlin-Treptow,_Schiffe_der_Wei%C3%9Fen_Flotte.jpg",
+  "shows": "Church tower above trees, moored boats on the Stralau bank"
+ },
+ {
+  "file": "treptow_harbour_1979_stralau_west_CC-BY-SA-3.0-DE.jpg",
+  "title": "Bundesarchiv Bild 183-U1010-0300, Berlin-Treptow, Weiße Flotte.jpg",
+  "date": "10 October 1979",
+  "author": "Bundesarchiv / Peter Heinz Junge",
+  "licence": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-U1010-0300,_Berlin-Treptow,_Wei%C3%9Fe_Flotte.jpg",
+  "shows": "Ringbahn bridge, signal tower, western Stralau bank"
+ }
+]

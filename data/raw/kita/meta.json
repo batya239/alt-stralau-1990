@@ -1,0 +1,37 @@
+[
+ {
+  "file": "aerial1990_14_90_kita_x5.jpg",
+  "author": "Interflug / Geoportal Berlin",
+  "photo_date": "catalogue: 1 May 1990",
+  "shows": "Bahrfeldtstrasse 9/10 from above: hipped roof, 4 dormers and chimney on street slope, long pale shed dormer on garden slope, garden with sand pits",
+  "original": "data/raw/aerial1990/14_90.jpg",
+  "source": "https://gdi.berlin.de (Geoportal Berlin; cropped from the project copy)",
+  "licence": "DL-DE Zero 2.0 (per project SOURCES.md)"
+ },
+ {
+  "file": "aerial1990_13_206_kita_x5.jpg",
+  "author": "Interflug / Geoportal Berlin",
+  "photo_date": "catalogue: 1 May 1990",
+  "shows": "Same building, second frame with other sun direction",
+  "original": "data/raw/aerial1990/13_206.jpg",
+  "source": "https://gdi.berlin.de (Geoportal Berlin; cropped from the project copy)",
+  "licence": "DL-DE Zero 2.0 (per project SOURCES.md)"
+ },
+ {
+  "file": "aerial1994_13_730_kita_x2.2.jpg",
+  "author": "BSF / Geoportal Berlin",
+  "photo_date": "catalogue: October 1994",
+  "shows": "Same building, mostly in shade and under trees",
+  "original": "data/raw/aerial1994/13_730.jpg",
+  "source": "https://gdi.berlin.de (Geoportal Berlin; cropped from the project copy)",
+  "licence": "DL-DE Zero 2.0 (per project SOURCES.md)"
+ },
+ {
+  "file": "Berlin-Friedrichshain_Bahrfeldtstrasse_2011.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Berlin-Friedrichshain_Bahrfeldtstraße.jpg",
+  "author": "Assenmacher",
+  "licence": "CC BY-SA 3.0",
+  "photo_date": "2011-04-16",
+  "shows": "Street context only: sett carriageway, no. 2 at right, no. 36 at left. The kita is NOT recognisable"
+ }
+]

@@ -1,10 +1,10 @@
 // Loading screen. The percentage counts real work: bytes downloaded (70) and building steps (30).
 // File sizes come from loadlist.json; run `node loadlist.mjs` after adding or removing textures or models.
-import {DefaultLoadingManager as DM} from 'three';import FULL from './loadlist.json';import SMALL from './loadlist.lite.json';import {AT,LITE} from './base.js';const LIST=LITE?SMALL:FULL;
+import {DefaultLoadingManager as DM} from 'three';import NORMAL from './loadlist.json';import SMALL from './loadlist.lite.json';import ALL from './loadlist.full.json';import {AT,LITE,FULL} from './base.js';const LIST=LITE?SMALL:FULL?ALL:NORMAL;
 const NET=70,STEPS=[['sky','Preparing sky and light',5],['town','Building streets and outlines',4],['cars','Loading vehicles',3],['houses','Loading and assembling 220 buildings',4],['trees','Planting trees and grass',3],['gpu','Sending textures to the graphics card',8],['view','Drawing the first view',3]];
 const $=s=>document.getElementById(s),el=$('load'),size={...LIST},got={},MB=v=>(v/1e6).toFixed(0);
 let total=Object.values(LIST).reduce((a,b)=>a+b,0),sum=0,cur=-1,part=0,shown=0,over=false,failed=false,free=[];
-const key=u=>{try{const p=new URL(u,location.href).pathname;return p.startsWith(AT+'/')?p.slice(AT.length):''}catch{return''}},asset=k=>/^\/(lite|ph|fac|models|draco)\/|^\/[\w-]+\.(json|bin|jpg)$/.test(k);
+const key=u=>{try{const p=new URL(u,location.href).pathname;return p.startsWith(AT+'/')?p.slice(AT.length):''}catch{return''}},asset=k=>/^\/(lite|k|basis|ph|fac|models|draco)\/|^\/[\w-]+\.(json|bin|jpg)$/.test(k);
 function bytes(k,n){if(size[k]===undefined){size[k]=0}if(n>size[k]){total+=n-size[k];size[k]=n}const o=got[k]||0;if(n>o){got[k]=n;sum+=n-o;draw()}}
 function draw(){if(over||failed)return;const s=STEPS.slice(0,Math.max(0,cur)).reduce((a,b)=>a+b[2],0)+(cur>=0?STEPS[cur][2]*part:0),p=Math.max(shown,Math.min(99,Math.floor(NET*Math.min(1,sum/total)+s)));shown=p;
  $('pct').textContent=p+' %';$('bar').style.transform=`scaleX(${p/100})`;el.setAttribute('aria-valuenow',p);$('what').textContent=cur<0?'Downloading scene data':STEPS[cur][1];$('mb').textContent=sum<total*.999?`${MB(sum)} of ${MB(total)} MB downloaded`:`All ${MB(total)} MB downloaded`}

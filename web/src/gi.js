@@ -1,7 +1,8 @@
-import {AT,A,LITE} from './base.js';// Pre-computed bounced light: a probe grid (SH L1) replaces the uniform sky ambient on every standard material.
+import {AT,A,LITE,STREAM} from './base.js';// Pre-computed bounced light: a probe grid (SH L1) replaces the uniform sky ambient on every standard material.
 import * as THREE from 'three';
-const J=await(await fetch(A('/gi.json'))).json(),B=new Uint16Array(await(await fetch(A('/gi.bin'))).arrayBuffer()),n=J.nx*J.nz*J.nl*4;
-const T=[0,1,2].map(i=>{const t=new THREE.Data3DTexture(B.subarray(i*n,(i+1)*n),J.nx,J.nz,J.nl);t.format=THREE.RGBAFormat;t.type=THREE.HalfFloatType;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=THREE.ClampToEdgeWrapping;t.unpackAlignment=1;t.needsUpdate=true;return t});
+const small=STREAM?AT+'/lite':null,get=async f=>{const J=await(await fetch(f('/gi.json'))).json(),B=new Uint16Array(await(await fetch(f('/gi.bin'))).arrayBuffer()),n=J.nx*J.nz*J.nl*4;return[J,[0,1,2].map(i=>{const t=new THREE.Data3DTexture(B.subarray(i*n,(i+1)*n),J.nx,J.nz,J.nl);t.format=THREE.RGBAFormat;t.type=THREE.HalfFloatType;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=THREE.ClampToEdgeWrapping;t.unpackAlignment=1;t.needsUpdate=true;return t})]};
+const[J,T]=await get(small?p=>small+p:A);
+export async function finer(){if(!small)return;const[,N]=await get(A);['giR','giG','giB'].forEach((k,i)=>{U[k].value.dispose();U[k].value=N[i]})}
 export const U={giR:{value:T[0]},giG:{value:T[1]},giB:{value:T[2]},giK:{value:1}};const o=J.open.map(r=>r.map(v=>v.toFixed(4)));
 THREE.ShaderChunk.envmap_physical_pars_fragment=`#ifdef USE_GI
 uniform highp sampler3D giR,giG,giB;uniform float giK;vec4 giS[3];bool giDone=false;

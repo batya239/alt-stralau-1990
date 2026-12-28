@@ -17,7 +17,7 @@ These pictures were rendered in Blender. The browser version uses the same build
 
 **https://batya239.io/alt-stralau-1990/**
 
-On a computer the page loads about 300 MB. Phones and tablets get a lighter version of about 60 MB, with smaller textures, less grass and simpler shadows. Walk with your left thumb, look around with your right, and tap a building to see its sources. Add `?mobile=1` or `?mobile=0` to the address to choose a version yourself.
+You can start walking after about 45 MB. The rest loads while you walk, nearest things first: about 220 MB in all on a computer. Phones and tablets get a lighter version of about 60 MB, with smaller textures, less grass and simpler shadows. Walk with your left thumb, look around with your right, and tap a building to see its sources. Add `?mobile=1` or `?mobile=0` to the address to choose a version yourself.
 
 ## Run it on your computer
 
@@ -62,7 +62,7 @@ The **Evidence** button colours each building by how well it is documented. The 
 | `pipeline/` | Scripts that turn aerial photos and survey data into the building list |
 | `data/` | The building list and research notes |
 
-`pipeline/lite.py` makes the smaller files for phones in `web/public/lite/`. Run it, then `node loadlist.mjs` in `web/`, after changing models or textures.
+`pipeline/lite.py` makes the smaller files for phones in `web/public/lite/`. Run it, then `node loadlist.mjs` in `web/`, after changing models or textures. `pipeline/ktx.py` then makes the copies the page really loads, in `web/public/k/` and `web/public/lite/k/`: they stay compressed in graphics memory. It needs `basisu` from [Basis Universal](https://github.com/BinomialLLC/basis_universal). The original files are still used by the export button.
 
 The original downloads and the Blender files are too large to include. You only need them to rebuild the model, not to run it.
 
@@ -77,3 +77,4 @@ The original downloads and the Blender files are too large to include. You only 
   - Aerial photos and survey data: Geoportal Berlin, Datenlizenz Deutschland Zero 2.0.
   - Street centre lines in `data/` and `web/public/scene.json`: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
   - Draco decoder in `web/public/draco/`: Google, Apache 2.0.
+  - Texture unpacker in `web/public/basis/`: Binomial, Apache 2.0. Files in `web/public/k/` and `web/public/lite/` are converted copies and keep the licence of their originals.

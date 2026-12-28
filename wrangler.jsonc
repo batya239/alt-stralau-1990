@@ -1,7 +1,13 @@
 {
   // Cloudflare Workers, static files only. Used by `make preview` and `make deploy`.
+  // For another address, change "routes" and "base_path" here, BASE in the Makefile and the path in web/public/_headers.
   "$schema": "https://unpkg.com/wrangler@4.175.0/config-schema.json",
   "name": "alt-stralau-1990",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./web/dist" }
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "batya239.io/alt-stralau-1990", "zone_name": "batya239.io" },
+    { "pattern": "batya239.io/alt-stralau-1990/*", "zone_name": "batya239.io" }
+  ],
+  "assets": { "directory": "./web/dist", "base_path": "/alt-stralau-1990" }
 }

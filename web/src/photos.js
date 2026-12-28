@@ -1,5 +1,5 @@
-// Photo carousel for the building panel
-const D=await fetch('/photos.json').then(r=>r.ok?r.json():{ids:{},sets:[]}).catch(()=>({ids:{},sets:[]}));
+import {AT} from './base.js';// Photo carousel for the building panel
+const D=await fetch(AT+'/photos.json').then(r=>r.ok?r.json():{ids:{},sets:[]}).catch(()=>({ids:{},sets:[]}));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},link=(x,u)=>{const a=el('a','',x);a.href=u;a.target='_blank';a.rel='noopener';return a};
 export const setFor=id=>D.sets[D.ids[id]]||null;
 let cur=null;
@@ -12,8 +12,8 @@ export function carousel(set,name){
     hold.append(im);f.append(hold);if(n>1)f.append(p,q);return{f,im,cap,hold}};
   const more=()=>{if(set.note)box.append(el('p','note',set.note));if(set.ln.length){const m=el('p','note',n?'More photos elsewhere: ':'Photos elsewhere (not free to copy): ');set.ln.forEach(([t,u],k)=>{if(k)m.append('; ');m.append(link(t,u))});box.append(m)}};if(!n){cur=null;more();return box}
   const S=mk(false),L=mk(true),x=el('button','','×');x.id='bigx';x.setAttribute('aria-label','Close photo');x.onclick=closeBig;
-  const show=()=>{const a=set.ph[i];for(const v of[S,L]){v.im.src='/photos/'+a.f;v.im.alt=`${name}, ${a.d}: ${a.c}`;const t=el('div','t');t.append(el('b','',a.d),el('span','',n>1?`${i+1} / ${n}`:''));const c=el('div','by');c.append(`Photo: ${a.by}, ${a.l}, `,link('source',a.u));v.cap.replaceChildren(t,el('div','',a.c),c)}
-    if(n>1)new Image().src='/photos/'+set.ph[(i+1)%n].f};
+  const show=()=>{const a=set.ph[i];for(const v of[S,L]){v.im.src=AT+'/photos/'+a.f;v.im.alt=`${name}, ${a.d}: ${a.c}`;const t=el('div','t');t.append(el('b','',a.d),el('span','',n>1?`${i+1} / ${n}`:''));const c=el('div','by');c.append(`Photo: ${a.by}, ${a.l}, `,link('source',a.u));v.cap.replaceChildren(t,el('div','',a.c),c)}
+    if(n>1)new Image().src=AT+'/photos/'+set.ph[(i+1)%n].f};
   const go=d=>{i=(i+d+n)%n;show()};
   let sx=null;for(const v of[S,L]){v.f.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});v.f.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?1:-1)})}
   box.append(S.f,S.cap);more();

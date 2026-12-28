@@ -1,4 +1,4 @@
-// Overlay with every source, texture and model of the scene. Data: public/materials.json, built by pipeline/materials.py.
+import {AT} from './base.js';// Overlay with every source, texture and model of the scene. Data: public/materials.json, built by pipeline/materials.py.
 // Loaded by main.js on the first click, so it costs nothing at page start.
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // how each thing was used: [label, colour of the dot]
@@ -17,7 +17,7 @@ document.head.append(el('style','',`
 @media(max-width:640px){#mat header{padding-bottom:10px}#mat .tabs{flex:none;width:calc(100% + 52px)}#mat .tabs button{flex:1}}`));
 const box=el('div');box.id='mat';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Sources and materials');document.body.append(box);
 const F=[['by','author','b'],['d','date','d'],['l','licence','l'],['u','link','u']];
-function card(i){const li=el('li'),c=el('div'),[label,cl]=ST[i.s]||[i.s,''];if(i.t){const im=el('img');im.loading='lazy';im.decoding='async';im.alt='';im.width=im.height=84;im.src='/'+i.t;li.append(im)}
+function card(i){const li=el('li'),c=el('div'),[label,cl]=ST[i.s]||[i.s,''];if(i.t){const im=el('img');im.loading='lazy';im.decoding='async';im.alt='';im.width=im.height=84;im.src=AT+'/'+i.t;li.append(im)}
   const m=el('div','m',[i.by,i.d,i.l].filter(Boolean).join(' · ')),us=(i.u||[]).filter(u=>/^https?:/.test(u));
   us.forEach((u,k)=>{const a=el('a','',us.length>1?`link ${k+1}`:'link');a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',`${a.textContent}: ${i.n}`);if(m.childNodes.length)m.append(' · ');m.append(a)});
   const no=F.filter(([k,,s])=>!(k==='u'?us.length:i[k])&&!(i.skip||'').includes(s)).map(f=>f[1]);
@@ -26,7 +26,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 let back=null,tabs=[],panes=[],ready=null;
 const pick=(k,f)=>{tabs.forEach((t,j)=>{t.classList.toggle('on',j===k);t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1;panes[j].hidden=j!==k});if(f)tabs[k].focus()};
 async function build(){const head=el('header'),bar=el('div','tabs'),x=el('button','','×');bar.setAttribute('role','tablist');x.id='matx';x.setAttribute('aria-label','Close sources and materials');x.onclick=close;head.append(el('h2','','Sources and materials'),bar,x);const wait=el('p','','Loading…');wait.style.padding='16px';box.replaceChildren(head,wait);
-  const r=await fetch('/materials.json');if(!r.ok)throw Error('materials.json: '+r.status);const D=await r.json();
+  const r=await fetch(AT+'/materials.json');if(!r.ok)throw Error('materials.json: '+r.status);const D=await r.json();
   tabs=D.tabs.map((t,j)=>{const b=el('button','',`${t.k} (${t.groups.reduce((s,g)=>s+g.items.length,0)})`);b.setAttribute('role','tab');b.id='matt'+j;b.setAttribute('aria-controls','matp'+j);b.onclick=()=>pick(j);bar.append(b);return b});
   panes=D.tabs.map((t,j)=>{const p=el('div','pane'),n=el('div','in');p.id='matp'+j;p.tabIndex=0;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','matt'+j);n.append(el('p','',HELP[j]));
     t.groups.forEach((g,k)=>{const d=el('details'),s=el('summary','',g.k),u=el('ul');d.open=!k;s.append(el('span','',g.items.length));d.append(s);if(g.note)d.append(el('p','',g.note));u.append(...g.items.map(card));d.append(u);n.append(d)});p.append(n);return p});

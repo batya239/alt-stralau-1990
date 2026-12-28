@@ -13,9 +13,15 @@ A walkable 3D model of the Stralau peninsula in Berlin as it may have looked on 
 
 These pictures were rendered in Blender. The browser version uses the same buildings with simpler light and surroundings.
 
-## Run it
+## Try it
 
-You need [Node.js](https://nodejs.org) and a computer with a reasonably fast graphics card. The page loads about 300 MB.
+**https://batya239.io/alt-stralau-1990/**
+
+On a computer the page loads about 300 MB. Phones and tablets get a lighter version of about 60 MB, with smaller textures, less grass and simpler shadows. Walk with your left thumb, look around with your right, and tap a building to see its sources. Add `?mobile=1` or `?mobile=0` to the address to choose a version yourself.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) and a computer with a reasonably fast graphics card.
 
 ```sh
 git clone https://github.com/batya239/alt-stralau-1990.git
@@ -33,6 +39,8 @@ The site can be published to [Cloudflare Workers](https://developers.cloudflare.
 ```sh
 make deploy
 ```
+
+The address is set in `wrangler.jsonc` and in `BASE` in the `Makefile`; change both to use your own domain. Pushing to `main` also publishes the site.
 
 The first time, this opens a Cloudflare login page. It builds the site, uploads it and prints the address. Run it again to publish changes. `make preview` serves the same build on your own computer first. Wrangler, the Cloudflare tool, needs Node.js 22.19 or newer.
 
@@ -53,6 +61,8 @@ The **Evidence** button colours each building by how well it is documented. The 
 | `blender/` | Python scripts that build the houses and the Blender scene |
 | `pipeline/` | Scripts that turn aerial photos and survey data into the building list |
 | `data/` | The building list and research notes |
+
+`pipeline/lite.py` makes the smaller files for phones in `web/public/lite/`. Run it, then `node loadlist.mjs` in `web/`, after changing models or textures.
 
 The original downloads and the Blender files are too large to include. You only need them to rebuild the model, not to run it.
 

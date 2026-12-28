@@ -1,10 +1,10 @@
-import * as THREE from 'three';
-const L=new THREE.TextureLoader(),sizes=await(await fetch('/ph/sizes.json')).json();export const time={value:0};
+import {AT,A,LITE} from './base.js';import * as THREE from 'three';
+const L=new THREE.TextureLoader(),sizes=await(await fetch(AT+'/ph/sizes.json')).json();export const time={value:0};
 const NO=`float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
 export {NO};
 // every file is loaded once; materials get light copies that share the picture
-const base={},first=(id,n)=>{const k=id+'/'+n;if(base[k])return base[k];const c=[],t=L.load(`/ph/${k}.jpg`,()=>{for(const q of c)q.needsUpdate=true;base[k].done=1});return base[k]={t,c}};
-const one=(id,n,srgb,s,rot=0)=>{const B=first(id,n),t=B.t.clone();B.c.push(t);if(!B.done)t.version=0;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/s,1/s);t.rotation=rot;t.anisotropy=16;t.userData.mimeType='image/jpeg';if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+const base={},first=(id,n)=>{const k=id+'/'+n;if(base[k])return base[k];const c=[],t=L.load(A(`/ph/${k}.jpg`),()=>{for(const q of c)q.needsUpdate=true;base[k].done=1});return base[k]={t,c}};
+const one=(id,n,srgb,s,rot=0)=>{const B=first(id,n),t=B.t.clone();B.c.push(t);if(!B.done)t.version=0;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/s,1/s);t.rotation=rot;t.anisotropy=LITE?4:16;t.userData.mimeType='image/jpeg';if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
 export function weather(m,{box=false,amt=1,slab=0}={}){m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <uv_vertex>',`#include <uv_vertex>
 ${box?`#ifdef USE_INSTANCING
 {vec3 sc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)),lp=position*sc,an=abs(normal);vec2 q=an.y>.5?lp.xz:an.x>.5?lp.zy:lp.xy;if(sc.y>2.*max(sc.x,sc.z))q=q.yx;q+=vec2(instanceMatrix[3].x+instanceMatrix[3].z,instanceMatrix[3].y)*.73;

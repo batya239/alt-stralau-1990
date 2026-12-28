@@ -1,5 +1,5 @@
-// Krachtstrasse houses modelled in Blender (blender/house.py), loaded as one light file; materials are made here so they share light and weather with the rest.
-import * as THREE from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';import {ph,raw,boost} from './mats.js';
+import {AT,A,LITE} from './base.js';// Krachtstrasse houses modelled in Blender (blender/house.py), loaded as one light file; materials are made here so they share light and weather with the rest.
+import * as THREE from 'three';import {merge,plainMaterial} from './merge.js';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';import {ph,raw,boost} from './mats.js';
 const S=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,side:2,...o}),lin=(r,g,b)=>new THREE.Color(r,g,b);
 // render with rain streaks, soot near the ground and patches where the bricks show; same rules as plaster() in blender/mats.py
 function plaster(c,decay,{id='worn_mossy_plasterwall',size=1.3}={}){const m=ph(id,{size,color:c,side:2,nor:1.2}),f=m.onBeforeCompile,s=m.map.repeat.x;m.onBeforeCompile=q=>{f(q);q.uniforms.tBr={value:BR};q.fragmentShader=q.fragmentShader.replace('void main() {',`uniform sampler2D tBr;float kf(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n2(p);p=p*2.03+17.1;a*=.55;}return s*1.08;}float kHole=0.;
@@ -8,7 +8,7 @@ float n=kf(q*.75+3.)+.06*(n2(q*9.)-.5),t=.865-.115*${decay.toFixed(2)}+smoothste
 #include <normal_fragment_begin>`)};const k=m.customProgramCacheKey();m.customProgramCacheKey=()=>k+'kr'+decay;return m}
 let BR;
 // models/b/index.json names the finished building groups; each has a .json (building ids, extra materials) and a .glb
-export const groups=async()=>Promise.all((await(await fetch('/models/b/index.json')).json()).map(async n=>({n,...await(await fetch(`/models/b/${n}.json`)).json()})));
+export const groups=async()=>Promise.all((await(await fetch(AT+'/models/b/index.json')).json()).map(async n=>({n,...await(await fetch(`${AT}/models/b/${n}.json`)).json()})));
 const make=d=>d.k==='plaster'?plaster(boost(...d.tint.map(v=>v*1.75)),(d.decay??.5)*.6,{id:d.tex||'grey_plaster_02',size:d.size||2.9}):d.k==='tex'?ph(d.tex,{size:d.size||1,color:boost(...d.tint.map(v=>v*1.15)),rough:d.rough??1,metal:d.metal||0,side:2}):S(lin(...d.col),{roughness:d.rough??.8,metalness:d.metal||0,...((d.op??1)<1?{transparent:true,opacity:d.op,depthWrite:false,envMapIntensity:1.5}:{})});
 export async function houses(scene,BG=[]){BR=raw('red_bricks_04','diff',1,1);
  const tile=ph('clay_roof_tiles_03',{size:1,color:boost(.60,.47,.43),side:2}),glass=new THREE.MeshPhysicalMaterial({color:0x10161a,roughness:.05,metalness:0,envMapIntensity:1.5,transparent:true,opacity:.42,side:2,depthWrite:false}),trim=()=>plaster(boost(.74,.64,.53),-1.,{id:'grey_plaster_02',size:2.4});
@@ -18,10 +18,13 @@ export async function houses(scene,BG=[]){BR=raw('red_bricks_04','diff',1,1);
   'zinc':S(lin(.15,.155,.16),{roughness:.5,metalness:.5}),'iron':S(lin(.05,.045,.04),{roughness:.65}),'door step':ph('concrete_wall_007',{size:.8,side:2}),'soffit boards':ph('weathered_plank_siding',{side:2,color:boost(.7,.6,.5)}),'enamel plate':S(lin(.7,.68,.6),{roughness:.3}),'black':S(lin(.015,.015,.015),{roughness:.5}),'soil':S(lin(.05,.035,.025)),'plant':S(lin(.09,.17,.035)),'flower box':S(lin(.14,.065,.04)),'balcony floor':ph('concrete_wall_007',{side:2})};
  [[.80,.68,.42],[.42,.54,.38],[.70,.48,.24],[.76,.71,.6],[.42,.5,.52]].forEach((c,i)=>M['loggia paint '+i]=ph('plastered_wall_04',{size:1.1,color:boost(...c.map(v=>v*1.25)),side:2}));
  for(const g of BG)for(const[k,v]of Object.entries(g.mats))M[k]=make(v);
- const d=new DRACOLoader().setDecoderPath('/draco/'),ld=new GLTFLoader().setDRACOLoader(d),g=new THREE.Group();for(const q of await Promise.all(['kracht',...BG.map(q=>'b/'+q.n)].map(n=>ld.loadAsync(`/models/${n}.glb`))))g.add(q.scene);d.dispose();g.updateMatrixWorld(true);const G=new THREE.Group();G.name='Blender houses';const miss=new Set(),by={};
+ const d=new DRACOLoader().setDecoderPath(AT+'/draco/'),ld=new GLTFLoader().setDRACOLoader(d),files=['kracht',...BG.map(q=>'b/'+q.n)],OUT=new THREE.Group(),PM=LITE?plainMaterial():null,miss=new Set();OUT.name='Blender houses';if(LITE)d.setWorkerLimit(1);
+ // phones: one file at a time, so the memory of each is free again before the next
+ for(const part of LITE?files.map(f=>[f]):[files]){const G=LITE?new THREE.Group():OUT,g=new THREE.Group(),by={};for(const q of await Promise.all(part.map(n=>ld.loadAsync(`${AT}/models/${n}.glb`))))g.add(q.scene);g.updateMatrixWorld(true);
  const T=new THREE.Matrix4(),L=[];g.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;if(!M[n])miss.add(n);L.push(o)});
  // windows of one kind become one instanced mesh per material
  for(const o of L){const n=o.material.name,mat=M[n]||M.black,inst=o.isInstancedMesh;if(inst){const m=new THREE.InstancedMesh(o.geometry,mat,o.count);for(let i=0;i<o.count;i++){o.getMatrixAt(i,T);m.setMatrixAt(i,T.premultiply(o.matrixWorld))}m.computeBoundingSphere();m.name='house '+n;fin(m,n)}else{(by[o.geometry.uuid]??={g:o.geometry,mat,n,M:[]}).M.push(o.matrixWorld.clone())}}
  for(const b of Object.values(by)){let m;if(b.M.length>1){m=new THREE.InstancedMesh(b.g,b.mat,b.M.length);b.M.forEach((x,i)=>m.setMatrixAt(i,x));m.computeBoundingSphere()}else{m=new THREE.Mesh(b.g,b.mat);m.applyMatrix4(b.M[0])}m.name='house '+b.n;fin(m,b.n)}
  function fin(m,n){m.castShadow=!/glass|room|net|drape/.test(n);m.receiveShadow=true;if(/glass/.test(n))m.renderOrder=2;G.add(m)}
- if(miss.size)console.error('houses: no material for',[...miss]);scene.add(G);return G}
+ if(LITE){merge(G,OUT,PM);await new Promise(r=>setTimeout(r))}}d.dispose();
+ if(miss.size)console.error('houses: no material for',[...miss]);scene.add(OUT);return OUT}

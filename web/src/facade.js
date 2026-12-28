@@ -1,8 +1,8 @@
-// Photo facades: tiles cut from scans and photos, with relief (parallax), sun self-shadow and glass.
+import {AT,A,LITE} from './base.js';// Photo facades: tiles cut from scans and photos, with relief (parallax), sun self-shadow and glass.
 import * as THREE from 'three';
 import {NO} from './mats.js';
-const L=new THREE.TextureLoader();export const F=await(await fetch('/fac/fac.json')).json(),sunV={value:new THREE.Vector3(0,1,0)};
-const one=(n,srgb)=>{const t=L.load('/fac/'+n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=16;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.userData.mimeType='image/jpeg';return t};
+const L=new THREE.TextureLoader();export const F=await(await fetch(AT+'/fac/fac.json')).json(),sunV={value:new THREE.Vector3(0,1,0)};
+const one=(n,srgb)=>{const t=L.load(A('/fac/'+n));t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=LITE?4:16;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.userData.mimeType='image/jpeg';return t};
 const cache=new Map();
 export function facade(name,tint=0xffffff){const key=name+tint;if(cache.has(key))return cache.get(key);
  const m=new THREE.MeshStandardMaterial({map:one(name+'_c.jpg',1),normalMap:one(name+'_n.jpg'),roughnessMap:one(name+'_h.png'),roughness:1,metalness:0,color:tint,side:2,envMapIntensity:1.1});m.name='facade '+name;

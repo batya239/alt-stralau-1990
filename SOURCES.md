@@ -78,6 +78,7 @@ All tenements, halls and small houses not listed above wear facades cut from the
 - "Vintage Bicycle" by VladNeko, CC Attribution, https://sketchfab.com/3d-models/vintage-bicycle-1795f6e907634afda88fdaf45f67b279
 - "Victorian Row Boat" by Ashley Aslett, CC Attribution, https://sketchfab.com/3d-models/victorian-row-boat-3e9093b6f0ce474da4d8cfea7e01f420
 - "Pile of Brick 3D Scan" by grafi, CC Attribution, https://sketchfab.com/3d-models/pile-of-brick-3d-scan-d2bf6fa937e6452c87c7b56ce51901a5
+- "Brick Building #free" by Abandoned Scans, CC Attribution, https://sketchfab.com/3d-models/brick-building-free-e48dc73afd864eac9b5a5c73a7ee74ff (`shed.glb`, included but not placed in the scene)
 
 No Wartburg or Barkas with an open licence was found. The East German number plate is made up.
 Ground textures, barrels, crates, tyres and the `wasteland_clouds_puresky` sky: polyhaven.com, CC0.

@@ -26,6 +26,16 @@ npm run dev
 
 Open the address it prints. Click the scene to look around, move with WASD, and press Esc to release the mouse. Click a building to see its sources and photos.
 
+## Put it online
+
+The site can be published to [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) with one command, from the root folder:
+
+```sh
+make deploy
+```
+
+The first time, this opens a Cloudflare login page. It builds the site, uploads it and prints the address. Run it again to publish changes. `make preview` serves the same build on your own computer first. Wrangler, the Cloudflare tool, needs Node.js 22.19 or newer.
+
 ## How much of this is real?
 
 - **Positions and outlines** come from two aerial photos of 1990 and today's survey data.

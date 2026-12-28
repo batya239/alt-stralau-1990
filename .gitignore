@@ -5,6 +5,7 @@ node_modules/
 __pycache__/
 .DS_Store
 web/dist/
+.wrangler/
 
 # downloads: where they come from is in SOURCES.md. Only the author and licence lists are kept
 data/raw/**

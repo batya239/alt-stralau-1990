@@ -30,3 +30,6 @@ export/
 # older drafts, not used by the page
 web/src/main_v*.js
 web/src/cars_v2.js
+
+# contact details for the Impressum page (see README)
+.env.local

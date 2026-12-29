@@ -24,5 +24,7 @@ build: web/node_modules/.package-lock.json
 preview: build
 	$(WRANGLER) dev
 
+# stops if the contact details for the Impressum are missing
+deploy: export NEED_IMPRINT = 1
 deploy: build
 	$(WRANGLER) deploy

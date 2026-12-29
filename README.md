@@ -42,6 +42,17 @@ make deploy
 
 The address is set in `wrangler.jsonc` and in `BASE` in the `Makefile`; change both to use your own domain. Pushing to `main` also publishes the site.
 
+The Impressum page needs contact details, which are not in this repository. Put them in `web/.env.local` (ignored by git), and in the build variables at Cloudflare if it builds the site for you:
+
+```sh
+IMPRINT_NAME="…"
+IMPRINT_STREET="…"
+IMPRINT_CITY="…"
+IMPRINT_EMAIL="…"
+```
+
+`make deploy` stops if one is missing.
+
 The first time, this opens a Cloudflare login page. It builds the site, uploads it and prints the address. Run it again to publish changes. `make preview` serves the same build on your own computer first. Wrangler, the Cloudflare tool, needs Node.js 22.19 or newer.
 
 ## How much of this is real?
